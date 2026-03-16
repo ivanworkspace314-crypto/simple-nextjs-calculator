@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Simple Calculator
+
+A calculator web app built with Next.js (App Router) and React.
+
+## Features
+
+- Basic arithmetic operations: `+`, `-`, `*`, `÷`
+- Decimal input support
+- Utility buttons:
+	- `AC`: clear expression and result
+	- `DEL`: remove last character
+	- `=`: evaluate expression
+- Error handling for invalid expressions and divide-by-zero
+- Custom calculator favicon
+
+## Tech Stack
+
+- Next.js `16.1.6`
+- React `19.2.3`
+- CSS Modules
 
 ## Getting Started
 
-First, run the development server:
+### 1) Install dependencies
+
+```bash
+npm install
+```
+
+### 2) Run development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — start development server
+- `npm run build` — create production build
+- `npm run start` — run production server
+- `npm run lint` — run ESLint
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+app/
+	component/
+		CalculatorDisplay.jsx
+	utils/
+		evaluateExpression.js
+	globals.css
+	layout.js
+	page.js
+	page.module.css
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Evaluation Logic (No Third-Party Parser)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Expression evaluation is implemented in `app/utils/evaluateExpression.js` using:
+
+1. **Normalization** (`÷` → `/`)
+2. **Tokenization** (numbers/operators)
+3. **Infix to Postfix conversion** (operator precedence)
+4. **Postfix evaluation** (stack-based)
+
+This avoids `eval` and keeps calculation behavior explicit and safe.
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push this repository to GitHub.
+2. Go to Vercel and click **Add New Project**.
+3. Import your GitHub repository.
+4. Vercel auto-detects Next.js settings.
+5. Click **Deploy**.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+After deployment, each push to the connected branch will trigger a new deployment.
+
+## Notes
+
+- If you see a workspace root warning during build because of multiple lockfiles, deployment can still succeed.
+- You can configure root behavior in Next.js config if needed later.
