@@ -1,0 +1,34 @@
+.page-wrapper {
+    background-color: #6d2828;
+    padding: 50px;
+        border-radius: 10px;
+
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 100px); /* 6 columns, each 100px wide */
+    grid-template-rows: repeat(6, 100px); /* 4 rows, each 100px high */
+    gap: 15px; /* Space between grid items */
+}
+
+.grid-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #007BFF; /* Background color for items */
+    color: white;
+    border-radius: 5px;
+    font-size: 24px;
+}
+
+.display-item {
+    background-color: #808080;
+}
+
+.grid-item-span-two {
+    grid-column: span 2;
+}
+.grid-item-span-three {
+    grid-column: span 3;
+}
